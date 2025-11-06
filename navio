@@ -1,0 +1,54 @@
+int main() {
+    int tabuleiro[TAM][TAM];  // Matriz 10x10 representando o tabuleiro
+    int i, j;
+
+    // 1️⃣ Inicializa o tabuleiro com 0 (água)
+    for (i = 0; i < TAM; i++) {
+        for (j = 0; j < TAM; j++) {
+            tabuleiro[i][j] = AGUA;
+        }
+    }
+
+    // 2️⃣ Define as coordenadas iniciais dos dois navios
+    // Navio 1: horizontal
+    int linha_navio1 = 2;  // linha inicial
+    int coluna_navio1 = 4; // coluna inicial
+
+    // Navio 2: vertical
+    int linha_navio2 = 5;  // linha inicial
+    int coluna_navio2 = 1; // coluna inicial
+
+    // 3️⃣ Validação simples: garantir que os navios caibam no tabuleiro
+    if (coluna_navio1 + TAM_NAVIO <= TAM && linha_navio2 + TAM_NAVIO <= TAM) {
+        
+        // 4️⃣ Posiciona o navio 1 (horizontal)
+        for (i = 0; i < TAM_NAVIO; i++) {
+            tabuleiro[linha_navio1][coluna_navio1 + i] = NAVIO;
+        }
+
+        // 5️⃣ Posiciona o navio 2 (vertical)
+        for (i = 0; i < TAM_NAVIO; i++) {
+            // Verifica se não vai sobrepor o navio 1
+            if (tabuleiro[linha_navio2 + i][coluna_navio2] == AGUA) {
+                tabuleiro[linha_navio2 + i][coluna_navio2] = NAVIO;
+            } else {
+                printf("⚠️ Sobreposição detectada! Ajuste as coordenadas.\n");
+                return 1;
+            }
+        }
+    } else {
+        printf("⚠️ Coordenadas inválidas! Navio fora dos limites do tabuleiro.\n");
+        return 1;
+    }
+
+    // 6️⃣ Exibe o tabuleiro
+    printf("\n===== TABULEIRO BATALHA NAVAL =====\n\n");
+    for (i = 0; i < TAM; i++) {
+        for (j = 0; j < TAM; j++) {
+            printf("%d ", tabuleiro[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
